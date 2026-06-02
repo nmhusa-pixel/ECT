@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">ECT Reference app icon</title>
+  <desc id="desc">A lateral anatomical brain icon with ECT pulse lines passing through it.</desc>
+  <defs>
+    <linearGradient id="bg" x1="64" y1="48" x2="448" y2="464" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#167c80"/>
+      <stop offset="0.58" stop-color="#436e9f"/>
+      <stop offset="1" stop-color="#d96b4c"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#172026" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <path d="M116 273c-18-40 2-87 42-106 10-40 45-69 89-69 30 0 57 12 75 33 37-4 72 17 88 51 34 7 58 37 58 72 0 39-30 72-69 75-8 30-36 52-69 52-19 0-37-8-50-21-17 20-43 32-72 29-39-4-70-34-75-72-14-6-25-16-33-30-7-12-8-21-4-34Z" fill="#e8b895" stroke="#172026" stroke-width="14" stroke-linejoin="round" filter="url(#shadow)"/>
+  <path d="M160 169c9-42 45-73 91-73 29 0 56 12 74 33m-76 1c-20 21-29 54-16 85 7 18 20 33 37 42m51-128c-6 24 3 48 24 64m-108 23c-16 18-19 44-7 65m-75-76c-31 16-43 52-29 82m239-95c-30 8-52 34-54 66m-1 73c-30 5-60-9-75-35m-94 16c22 11 49 8 68-9m54 82c-12-24-9-53 11-72m-135-7c-23-4-43-19-52-40" fill="none" stroke="#172026" stroke-width="10" stroke-linecap="round"/>
+  <path d="M309 374c11 28 39 38 68 37 7 18-4 34-25 37-31 5-62-4-83-25-14-14-19-30-14-48 15 8 34 9 54-1Z" fill="#d8a37f" stroke="#172026" stroke-width="13" stroke-linejoin="round"/>
+  <path d="M66 262h93l22-50 43 109 43-86 33 59h146" fill="none" stroke="#e5b84b" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 262h93l22-50 43 109 43-86 33 59h146" fill="none" stroke="#fff8d8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="159" cy="262" r="18" fill="#e5b84b" stroke="#172026" stroke-width="9"/>
+  <circle cx="446" cy="294" r="18" fill="#e5b84b" stroke="#172026" stroke-width="9"/>
+</svg>

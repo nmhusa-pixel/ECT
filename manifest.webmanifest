@@ -1,0 +1,32 @@
+{
+  "name": "ECT Clinical Reference Applet",
+  "short_name": "ECT Reference",
+  "description": "Guideline-based ECT suite, personnel, placement, and dosing reference applet for trained clinicians.",
+  "start_url": "./ect-reference-applet.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#167c80",
+  "orientation": "portrait-primary",
+  "categories": ["medical", "education", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

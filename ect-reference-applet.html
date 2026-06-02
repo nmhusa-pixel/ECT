@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ECT Clinical Reference Applet</title>
+    <meta name="theme-color" content="#167c80" />
+    <meta name="description" content="Guideline-based ECT suite, personnel, placement, and dosing reference applet." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="ECT Reference" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="ect-reference-applet.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Psychiatry reference applet</p>
+        <h1>Electroconvulsive Therapy</h1>
+      </div>
+      <nav aria-label="Applet sections">
+        <a href="#readiness">Readiness</a>
+        <a href="#placement">Placement</a>
+        <a href="#dosing">Dosing</a>
+        <a href="#record">Record</a>
+        <button class="install-button" id="install-button" type="button" hidden>Install</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Guideline-based planning aid</p>
+          <h2 id="hero-title">ECT Reference</h2>
+          <p>
+            Built for trained clinicians as a structured prompt for local policy review, not as a
+            stand-alone prescribing system. Always follow jurisdictional law, facility credentialing,
+            device labeling, anesthetic policy, consent requirements, and consultant judgment.
+          </p>
+        </div>
+        <div class="status-panel" aria-label="Current summary">
+          <div class="hero-placement-picker" role="tablist" aria-label="Electrode placement">
+            <span>Choose electrode placement</span>
+            <button class="tab active" data-placement="rul" role="tab" aria-selected="true">Right unilateral</button>
+            <button class="tab" data-placement="bt" role="tab" aria-selected="false">Bitemporal</button>
+            <button class="tab" data-placement="bf" role="tab" aria-selected="false">Bifrontal</button>
+          </div>
+          <div>
+            <span>Selected electrode placement</span>
+            <strong id="summary-placement">Right unilateral (RUL)</strong>
+          </div>
+          <div>
+            <span>Stimulus-dose reference</span>
+            <strong id="summary-dose">5-6x measured seizure threshold</strong>
+          </div>
+          <div>
+            <span>Typical acute-course frequency</span>
+            <strong>Usually 2-3 treatments/week</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="alert" role="note">
+        <strong>Safety boundary:</strong>
+        This applet summarizes published guidance for professional use. It does not determine
+        eligibility, consent, anesthesia, stimulus settings, or whether ECT should proceed for a
+        particular patient.
+        <span id="install-help">On iOS, use Share then Add to Home Screen after opening the deployed page.</span>
+      </section>
+
+      <section id="placement" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Electrode strategy</p>
+          <h2>Placement Guide</h2>
+        </div>
+        <div class="placement-layout">
+          <div class="head-diagram" aria-hidden="true">
+            <div class="head">
+              <svg class="face-svg" viewBox="0 0 260 280" focusable="false" role="img" aria-label="Front face electrode placement diagram">
+                <path class="face-neck" d="M94 238v31h72v-31" />
+                <path class="face-ear" d="M52 120c-16 9-17 45-1 58" />
+                <path class="face-ear" d="M208 120c16 9 17 45 1 58" />
+                <path class="face-fill" d="M130 22c59 0 88 45 88 104 0 69-38 118-88 118s-88-49-88-118C42 67 71 22 130 22Z" />
+                <path class="face-outline" d="M130 22c59 0 88 45 88 104 0 69-38 118-88 118s-88-49-88-118C42 67 71 22 130 22Z" />
+                <path class="hairline" d="M63 94c11-41 47-65 90-58 28 5 48 23 59 55" />
+                <path class="brow-line" d="M78 117c15-7 31-7 44 0m37 0c14-7 30-7 44 0" />
+                <circle class="face-eye" cx="102" cy="133" r="5" />
+                <circle class="face-eye" cx="158" cy="133" r="5" />
+                <path class="nose-line" d="M130 139c-8 22-8 38 0 49m-14 0c9 5 19 5 28 0" />
+                <path class="mouth-line" d="M105 210c17 9 42 9 59 0" />
+                <path class="face-guide" d="M75 104c-9 37-4 74 15 105m95-105c9 37 4 74-15 105" />
+
+                <g class="electrode-set set-rul">
+                  <path class="lead-line" d="M246 118h-34M218 18h-55" />
+                  <circle class="electrode-dot" cx="212" cy="118" r="16" />
+                  <circle class="electrode-dot" cx="163" cy="18" r="16" />
+                </g>
+                <g class="electrode-set set-bt">
+                  <path class="lead-line" d="M15 128h43M245 128h-43" />
+                  <circle class="electrode-dot" cx="58" cy="128" r="16" />
+                  <circle class="electrode-dot" cx="202" cy="128" r="16" />
+                </g>
+                <g class="electrode-set set-bf">
+                  <path class="lead-line" d="M25 78h73M235 78h-73" />
+                  <circle class="electrode-dot" cx="98" cy="78" r="16" />
+                  <circle class="electrode-dot" cx="162" cy="78" r="16" />
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="placement-card">
+            <h3 id="placement-title">Right unilateral</h3>
+            <p id="placement-description"></p>
+            <dl>
+              <div>
+                <dt>Cognitive profile</dt>
+                <dd id="placement-cognition"></dd>
+              </div>
+              <div>
+                <dt>Usual dosing anchor</dt>
+                <dd id="placement-dose"></dd>
+              </div>
+              <div>
+                <dt>Escalation consideration</dt>
+                <dd id="placement-escalation"></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="readiness" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Pre-treatment workflow</p>
+          <h2>Readiness Checklist</h2>
+        </div>
+        <div class="check-grid" id="checklist"></div>
+        <div class="progress-wrap" aria-live="polite">
+          <div class="progress-label">
+            <span>Checklist completion</span>
+            <strong id="progress-text">0 of 0</strong>
+          </div>
+          <div class="progress-bar"><span id="progress-bar"></span></div>
+        </div>
+      </section>
+
+      <section class="columns">
+        <article class="panel">
+          <div class="section-head compact">
+            <p class="eyebrow">ECT suite</p>
+            <h2>Essential Equipment</h2>
+          </div>
+          <ul class="dense-list">
+            <li>Brief-pulse capable ECT device with treatment-button safety mechanism.</li>
+            <li>At least two-channel EEG monitoring and seizure-quality review.</li>
+            <li>Circuit impedance measurement before stimulus delivery.</li>
+            <li>Disposable EEG electrodes, treatment electrodes at least 5 cm diameter, and conductive gel or solution.</li>
+            <li>Cardiovascular monitoring, oximetry, airway, anesthesia, resuscitation equipment, and emergency medications.</li>
+            <li>Maintenance and safety-check program for medical equipment.</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <div class="section-head compact">
+            <p class="eyebrow">Treatment areas</p>
+            <h2>Personnel</h2>
+          </div>
+          <ul class="dense-list">
+            <li>Credentialed ECT psychiatrist or supervised clinician with appropriate ECT training.</li>
+            <li>Anaesthetic doctor working under consultant anaesthetic service governance.</li>
+            <li>Specialized registered nurse assisting both anesthesia and ECT operator in the treatment room.</li>
+            <li>Recovery nurse with current competency in recovery care, basic life support, and resuscitation.</li>
+            <li>Separate waiting, treatment, and recovery workflows that protect privacy and dignity.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="columns">
+        <article class="panel">
+          <div class="section-head compact">
+            <p class="eyebrow">Preparation</p>
+            <h2>Anesthesia and Blockade</h2>
+          </div>
+          <ul class="dense-list">
+            <li>ECT is performed under general anesthesia with muscle relaxation, airway support, and physiologic monitoring.</li>
+            <li>Common induction agents include methohexital, thiopental, etomidate, ketamine, propofol, and opioid adjuncts.</li>
+            <li>Propofol may shorten seizures because of anticonvulsant properties; etomidate and ketamine may have less negative effect on seizure duration.</li>
+            <li>Neuromuscular blockade, commonly succinylcholine or selected alternatives, reduces musculoskeletal injury risk.</li>
+            <li>Anticholinergics and beta blockade are individualized around vagal bradyarrhythmia and sympathetic-response risk.</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <div class="section-head compact">
+            <p class="eyebrow">Medication review</p>
+            <h2>Peri-ECT Considerations</h2>
+          </div>
+          <ul class="dense-list">
+            <li>Coordinate medication decisions between psychiatry and anesthesia before the index course.</li>
+            <li>Anticonvulsants and benzodiazepines may raise seizure threshold or reduce seizure expression.</li>
+            <li>Theophylline is commonly avoided when possible because of proconvulsant risk.</li>
+            <li>Cardiovascular, pulmonary, endocrine, renal, metabolic, neurologic, and cognitive comorbidities may require specialty input.</li>
+            <li>Dental status, anesthesia history, baseline cognition, and relevant labs or imaging are reviewed according to risk.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="dosing" class="columns">
+        <article class="panel wide">
+          <div class="section-head compact">
+            <p class="eyebrow">Stimulus selection</p>
+            <h2>Dosing Regimen Reference</h2>
+          </div>
+          <div class="form-grid">
+            <label>
+              Seizure threshold from titration
+              <input id="threshold" type="number" min="1" step="1" value="100" />
+              <span>mC or device-output unit</span>
+            </label>
+            <label>
+              Placement
+              <select id="dose-placement">
+                <option value="rul">Right unilateral</option>
+                <option value="bt">Bitemporal</option>
+                <option value="bf">Bifrontal</option>
+              </select>
+            </label>
+          </div>
+          <div class="dose-output">
+            <span>Guideline anchor</span>
+            <strong id="dose-result">500-600</strong>
+            <small id="dose-note">Calculated as 5-6x the entered seizure threshold.</small>
+          </div>
+          <div class="method-strip" aria-label="Stimulus dosing methods">
+            <div>
+              <strong>Empirical titration</strong>
+              <span>Most precise way to identify seizure threshold at the first session.</span>
+            </div>
+            <div>
+              <strong>Formula-based</strong>
+              <span>Uses factors such as age, sex, and electrode placement when titration is not used.</span>
+            </div>
+            <div>
+              <strong>Fixed dose</strong>
+              <span>Less individualized; reserve for protocol-specific circumstances.</span>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Technique</th>
+                <th>Pulse width</th>
+                <th>Typical stimulus anchor</th>
+                <th>Clinical notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>RUL ultrabrief</td>
+                <td>0.25-0.3 ms</td>
+                <td>About 5-6x seizure threshold</td>
+                <td>Often selected to reduce cognitive adverse effects; response can be slower.</td>
+              </tr>
+              <tr>
+                <td>RUL brief pulse</td>
+                <td>0.5-1.0 ms</td>
+                <td>At least 5x, often up to 6x seizure threshold</td>
+                <td>Near-threshold unilateral dosing may be ineffective despite a visible seizure.</td>
+              </tr>
+              <tr>
+                <td>Bitemporal</td>
+                <td>Usually brief pulse</td>
+                <td>Often about 1.5x seizure threshold</td>
+                <td>Higher cognitive risk; may be chosen when rapid response is clinically urgent.</td>
+              </tr>
+              <tr>
+                <td>Bifrontal</td>
+                <td>Usually brief pulse</td>
+                <td>Often similar to bilateral, about 1.5x threshold</td>
+                <td>Consider where bitemporal cognitive burden or arrhythmia concern matters.</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="panel">
+          <div class="section-head compact">
+            <p class="eyebrow">Course planning</p>
+            <h2>Frequency and Review</h2>
+          </div>
+          <ul class="dense-list">
+            <li>Acute ECT is usually scheduled two or three times weekly, spaced evenly.</li>
+            <li>More frequent treatment may increase cognitive adverse effects.</li>
+            <li>Twice-weekly treatment can be useful for older patients or those with cognitive vulnerability.</li>
+            <li>A typical index course is often 6-12 treatments, with continuation based on clinical response and adverse effects.</li>
+            <li>Continuation ECT commonly occurs during the first 6 months after an acute course; maintenance ECT follows longer-term review.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="record" class="band">
+        <div class="section-head">
+          <p class="eyebrow">Documentation prompt</p>
+          <h2>Treatment Record Essentials</h2>
+        </div>
+        <div class="record-grid">
+          <div>Diagnosis and indication</div>
+          <div>Consent status and legal authority</div>
+          <div>Medical, surgical, and medication review</div>
+          <div>Electrode placement and pulse width</div>
+          <div>Stimulus dose and device parameters</div>
+          <div>Anesthetic and relaxant doses</div>
+          <div>Motor and EEG seizure duration and quality</div>
+          <div>Adverse events, cognitive monitoring, and next-dose recommendation</div>
+        </div>
+      </section>
+
+      <section class="sources">
+        <h2>Sources</h2>
+        <ul>
+          <li><a href="https://www.ranzcp.org/getmedia/d228ba74-8dc5-4e22-8536-45222d62f71a/PPG-Administration-of-electroconvulsive-therapy-ECT.pdf">RANZCP professional practice guidelines for the administration of ECT</a></li>
+          <li><a href="https://omh.ny.gov/omhweb/ect/guidelines.pdf">New York State Office of Mental Health ECT Guidelines</a></li>
+          <li><a href="https://www.health.qld.gov.au/__data/assets/pdf_file/0028/444763/guideline-administration-electroconvulsive-therapy.pdf">Queensland Health: Administration of Electroconvulsive Therapy Guideline</a></li>
+          <li><a href="https://emedicine.medscape.com/article/1525957-overview#showall">Medscape eMedicine: Electroconvulsive Therapy</a></li>
+          <li>The Practice of Electroconvulsive Therapy, Third Edition, American Psychiatric Association.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="ect-reference-applet.js"></script>
+  </body>
+</html>
