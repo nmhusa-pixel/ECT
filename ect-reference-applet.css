@@ -303,6 +303,14 @@ main {
   grid-column: span 1;
 }
 
+#dosing {
+  min-width: 0;
+}
+
+#dosing .panel {
+  min-width: 0;
+}
+
 .dense-list {
   padding-left: 20px;
   margin: 0;
@@ -539,6 +547,7 @@ table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.92rem;
+  table-layout: fixed;
 }
 
 th,
@@ -547,6 +556,7 @@ td {
   vertical-align: top;
   border-top: 1px solid var(--line);
   padding: 10px 8px;
+  overflow-wrap: anywhere;
 }
 
 th {
@@ -627,13 +637,110 @@ th {
     grid-template-columns: 1fr;
   }
 
+  #dosing {
+    gap: 14px;
+  }
+
+  #dosing .panel {
+    padding: 14px;
+  }
+
+  #dosing .section-head {
+    margin-bottom: 12px;
+  }
+
+  #dosing .section-head h2 {
+    font-size: 1.35rem;
+  }
+
+  #dosing .form-grid {
+    gap: 10px;
+  }
+
+  #dosing input,
+  #dosing select {
+    min-height: 40px;
+  }
+
+  .dose-output {
+    margin: 12px 0;
+    padding: 12px;
+  }
+
+  .dose-output strong {
+    font-size: 1.45rem;
+  }
+
+  .method-strip {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .method-strip div {
+    min-height: 0;
+    padding: 10px;
+  }
+
   .head {
     transform: scale(0.92);
   }
 
-  table {
+  #dosing table,
+  #dosing thead,
+  #dosing tbody,
+  #dosing tr,
+  #dosing th,
+  #dosing td {
     display: block;
-    overflow-x: auto;
+  }
+
+  #dosing table {
+    font-size: 0.86rem;
+  }
+
+  #dosing thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
     white-space: nowrap;
   }
+
+  #dosing tr {
+    border-top: 1px solid var(--line);
+    padding: 8px 0;
+  }
+
+  #dosing td {
+    display: grid;
+    grid-template-columns: minmax(88px, 0.35fr) minmax(0, 1fr);
+    gap: 10px;
+    border-top: 0;
+    padding: 5px 0;
+  }
+
+  #dosing td::before {
+    color: var(--blue);
+    font-size: 0.72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  #dosing td:nth-child(1)::before {
+    content: "Technique";
+  }
+
+  #dosing td:nth-child(2)::before {
+    content: "Pulse";
+  }
+
+  #dosing td:nth-child(3)::before {
+    content: "Anchor";
+  }
+
+  #dosing td:nth-child(4)::before {
+    content: "Notes";
+  }
+
 }

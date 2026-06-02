@@ -1,4 +1,4 @@
-const CACHE_NAME = "ect-reference-applet-v5";
+const CACHE_NAME = "ect-reference-applet-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
